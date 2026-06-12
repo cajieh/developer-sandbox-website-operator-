@@ -1,0 +1,13 @@
+apiVersion: developer.example.com/v1alpha1
+kind: EphemeralEnvironment
+metadata:
+  labels:
+    app.kubernetes.io/name: developer-sandbox-website-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: sample-website-staging
+spec:
+  gitRepo: https://github.com/cajieh/sample-website.git
+  branch: staging
+  replicaCount: 1
+  ttlMinutes: 60
+  refreshTrigger: "1" 
