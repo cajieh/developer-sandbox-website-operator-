@@ -56,10 +56,16 @@ A Kubernetes operator that deploys static websites from Git repositories on Open
    apiVersion: developer.example.com/v1alpha1
    kind: EphemeralEnvironment
    metadata:
-     name: sample-website
+      labels:
+         app.kubernetes.io/name: developer-sandbox-website-operator
+         app.kubernetes.io/managed-by: kustomize
+      name: sample-website-staging
    spec:
-     gitRepo: https://github.com/cajieh/sample-website.git
-     branch: main
+      gitRepo: https://github.com/cajieh/sample-website.git
+      branch: staging
+      replicaCount: 1
+      ttlMinutes: 60
+      refreshTrigger: "1" 
    ```
 
 2. **Controller sees it and creates:**
